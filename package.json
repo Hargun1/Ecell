@@ -1,0 +1,15 @@
+{
+  "name": "vandalai",
+  "version": "1.0.0",
+  "description": "Agentic AI Hub for Developers",
+  "main": "start-all.js",
+  "scripts": {
+    "start": "node start-all.js",
+    "dev": "node start-all.js",
+    "kill-all": "node kill-all-ports.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["ai", "terminal", "agentic", "developer-tools"],
+  "author": "",
+  "license": "ISC"
+}

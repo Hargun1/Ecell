@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-dark-700;
+  }
+  
+  body {
+    @apply font-sans antialiased;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-900;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary-600 hover:bg-primary-700 text-white 
+           focus:ring-primary-500 shadow-lg shadow-primary-900/50;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-dark-700 hover:bg-dark-600 text-white 
+           focus:ring-dark-500;
+  }
+  
+  .btn-danger {
+    @apply btn bg-red-600 hover:bg-red-700 text-white 
+           focus:ring-red-500;
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-dark-800 text-dark-200 
+           focus:ring-dark-700;
+  }
+  
+  .input {
+    @apply w-full px-4 py-2 bg-dark-800 border border-dark-700 
+           rounded-lg text-white placeholder-dark-400
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-all duration-200;
+  }
+  
+  .textarea {
+    @apply input resize-none;
+  }
+  
+  .card {
+    @apply bg-dark-900 border border-dark-700 rounded-xl p-6 
+           shadow-xl hover:shadow-2xl transition-shadow duration-300;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-primary {
+    @apply badge bg-primary-900/50 text-primary-300 border border-primary-700;
+  }
+  
+  .badge-success {
+    @apply badge bg-green-900/50 text-green-300 border border-green-700;
+  }
+  
+  .badge-warning {
+    @apply badge bg-yellow-900/50 text-yellow-300 border border-yellow-700;
+  }
+  
+  .badge-danger {
+    @apply badge bg-red-900/50 text-red-300 border border-red-700;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-dark-900;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-dark-700 rounded-full;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-600;
+  }
+  
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 to-purple-400;
+  }
+  
+  .glass {
+    @apply bg-dark-900/50 backdrop-blur-xl border border-dark-700/50;
+  }
+}
+
+/* Custom scrollbar for Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: theme('colors.dark.700') theme('colors.dark.900');
+}
+
+/* Code syntax highlighting */
+.code-block {
+  @apply bg-dark-950 rounded-lg p-4 overflow-x-auto font-mono text-sm;
+}
+
+/* Terminal styles */
+.terminal {
+  @apply bg-black/90 rounded-lg p-4 font-mono text-sm text-green-400;
+}
+
+.terminal-cursor {
+  @apply inline-block w-2 h-4 bg-green-400 animate-pulse;
+}
+
+/* Loading animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  @apply bg-dark-800 animate-pulse;
+  background: linear-gradient(
+    90deg,
+    theme('colors.dark.800') 0%,
+    theme('colors.dark.700') 50%,
+    theme('colors.dark.800') 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Advanced Terminal Integration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .status {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .status.success { background: #d4edda; border-left: 4px solid #28a745; }
+        .status.error { background: #f8d7da; border-left: 4px solid #dc3545; }
+        .status.pending { background: #fff3cd; border-left: 4px solid #ffc107; }
+        button {
+            background: linear-gradient(135deg, #16a085, #1abc9c);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        button:hover { background: linear-gradient(135deg, #1abc9c, #16a085); }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #333;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .info {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+        }
+        .url {
+            color: #2196F3;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Advanced Terminal Integration Test</h1>
+        
+        <div class="info">
+            <strong>ℹ️ Instructions:</strong> This page tests the "Open Advanced Terminal" button without requiring login.
+        </div>
+
+        <h3>📊 Service Status:</h3>
+        <div id="status-container">
+            <div class="status pending">
+                <span>⏳ Checking services...</span>
+            </div>
+        </div>
+
+        <button id="openTerminalBtn" disabled>
+            <span id="btnText">Open Advanced Terminal</span>
+        </button>
+
+        <div id="result"></div>
+
+        <div class="info">
+            <strong>📍 Expected URLs:</strong><br>
+            • Main Frontend: <span class="url">http://localhost:5173</span><br>
+            • Terminal Frontend: <span class="url">http://localhost:3000</span><br>
+            • Terminal Backend: <span class="url">http://localhost:3001</span>
+        </div>
+    </div>
+
+    <script>
+        const services = [
+            { name: 'Main Backend', port: 5000, url: 'http://localhost:5000/health' },
+            { name: 'Terminal Backend', port: 3001, url: 'http://localhost:3001/api/health' },
+            { name: 'Terminal Frontend', port: 3000, url: 'http://localhost:3000' }
+        ];
+
+        async function checkService(service) {
+            try {
+                const response = await fetch(service.url);
+                return response.ok;
+            } catch (error) {
+                return false;
+            }
+        }
+
+        async function checkAllServices() {
+            const container = document.getElementById('status-container');
+            container.innerHTML = '';
+            
+            let allRunning = true;
+
+            for (const service of services) {
+                const status = await checkService(service);
+                const statusDiv = document.createElement('div');
+                statusDiv.className = `status ${status ? 'success' : 'error'}`;
+                statusDiv.innerHTML = `
+                    <span>${status ? '✅' : '❌'} ${service.name} (${service.port})</span>
+                    <span>${status ? 'Running' : 'Not Running'}</span>
+                `;
+                container.appendChild(statusDiv);
+                
+                if (!status) allRunning = false;
+            }
+
+            const btn = document.getElementById('openTerminalBtn');
+            if (allRunning) {
+                btn.disabled = false;
+                showResult('✅ All services are running! You can now open the terminal.', 'success');
+            } else {
+                btn.disabled = true;
+                showResult('⚠️ Some services are not running. Please run: npm start', 'error');
+            }
+        }
+
+        function showResult(message, type) {
+            const result = document.getElementById('result');
+            result.innerHTML = `<div class="status ${type}"><span>${message}</span></div>`;
+        }
+
+        document.getElementById('openTerminalBtn').addEventListener('click', function() {
+            const btn = this;
+            const btnText = document.getElementById('btnText');
+            
+            btn.disabled = true;
+            btnText.innerHTML = '<div class="spinner"></div> Starting Terminal...';
+            
+            showResult('🚀 Opening Advanced Terminal...', 'pending');
+            
+            // Simulate what the QuickActionsPanel does
+            setTimeout(() => {
+                const width = 1200;
+                const height = 800;
+                const left = (screen.width - width) / 2;
+                const top = (screen.height - height) / 2;
+                
+                const terminalWindow = window.open(
+                    'http://localhost:3000',
+                    '_blank',
+                    `width=${width},height=${height},left=${left},top=${top}`
+                );
+                
+                if (terminalWindow) {
+                    showResult('✅ Advanced Terminal opened successfully!', 'success');
+                } else {
+                    showResult('❌ Failed to open terminal. Check popup blocker settings.', 'error');
+                }
+                
+                btn.disabled = false;
+                btnText.textContent = 'Open Advanced Terminal';
+            }, 1000);
+        });
+
+        // Check services on load
+        checkAllServices();
+
+        // Auto-refresh status every 10 seconds
+        setInterval(checkAllServices, 10000);
+    </script>
+</body>
+</html>
